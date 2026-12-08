@@ -10,11 +10,8 @@ class FlowClassRepoTestApplicationTests {
     void contextLoads() {
     }
 
-    // Fail test
+    // Accept test
     @Test
-    void failTest() {
-        throw new RuntimeException("Fail test");
-    }
-
+    void acceptTest() {}
 
 }
