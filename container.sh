@@ -8,3 +8,10 @@ docker logs nginx-container
 
 
 docker run -d --name container2 nginx:alpine
+
+# 2 Steps: Stop and remove the containers
+docker stop container2
+docker rm container2
+
+# 1 Step: Stop and remove in one action.
+docker rm -f nginx-container
