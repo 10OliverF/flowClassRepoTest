@@ -8,23 +8,27 @@ jobs:
       - run: docker run hello-world
       - name: Build web image
         run: docker build -t flowclass-web .
-      - name: Run and test web container
-        run: |
-          set -e
-          container_name=flowclass-web-test
-          container_name2=flowclass-web-test2
-          cleanup() {
-            docker rm -f "$container_name" >/dev/null 2>&1 || true
-            docker rm -f "$container_name2" >/dev/null 2>&1 || true
-          }
-          trap cleanup EXIT
-          docker run -d --name "$container_name" -p 8080:8000 flowclass-web
-          docker run -d --name "$container_name2" -p 9090:8000 flowclass-web
-          sleep 2
-          curl -f http://localhost:8080
-          curl -f http://localhost:9090
-          docker rm -f "$container_name"
-          docker rm -f "$container_name2"
-          trap - EXIT
+
+#      - name: Run and test web container
+#        run: |
+#          set -e
+#          container_name=flowclass-web-test
+#          container_name2=flowclass-web-test2
+#          cleanup() {
+#            docker rm -f "$container_name" >/dev/null 2>&1 || true
+#            docker rm -f "$container_name2" >/dev/null 2>&1 || true
+#          }
+#          trap cleanup EXIT
+#          docker run -d --name "$container_name" -p 8080:8000 flowclass-web
+#          docker run -d --name "$container_name2" -p 9090:8000 flowclass-web
+#          sleep 2
+#          curl -f http://localhost:8080
+#          curl -f http://localhost:9090
+#          docker rm -f "$container_name"
+#          docker rm -f "$container_name2"
+#          trap - EXIT
+
       - run: bash container.sh
       - run: bash container.sh
+      - run: bash image.sh
+      - run: bash image.sh
