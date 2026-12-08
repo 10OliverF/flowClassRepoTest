@@ -6,5 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker run hello-world
+      - name: Build web image
+        run: docker build -t flowclass-web .
       - run: bash container.sh
       - run: bash container.sh
