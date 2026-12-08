@@ -3,4 +3,4 @@ set -e
 
 docker run -d --name nginx-container nginx
 
-docker exec nginx-container ls /data
+docker exec nginx-container ls -l
